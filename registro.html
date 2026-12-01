@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Registro de Usuario</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/auth.css">
+</head>
+<body class="auth-body">
+  <main class="auth-card auth-card--wide">
+    <header class="auth-header">
+      <a href="index.html" class="back-link">← Volver al inicio</a>
+      <h1>Crear cuenta</h1>
+      <p>Completa tus datos para registrarte en la plataforma</p>
+    </header>
+
+    <form id="registerForm" novalidate>
+      <div class="form-grid">
+        <div class="form-group">
+          <label for="nombre">Nombre *</label>
+          <input type="text" id="nombre" name="nombre" placeholder="Ej. Laura" required>
+          <span class="error-msg" id="error-nombre"></span>
+        </div>
+
+        <div class="form-group">
+          <label for="apellidos">Apellidos *</label>
+          <input type="text" id="apellidos" name="apellidos" placeholder="Ej. García López" required>
+          <span class="error-msg" id="error-apellidos"></span>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="email">Correo electrónico *</label>
+        <input type="email" id="email" name="email" placeholder="usuario@dominio.com" required>
+        <span class="error-msg" id="error-email"></span>
+      </div>
+
+      <div class="form-grid">
+        <div class="form-group">
+          <label for="password">Contraseña *</label>
+          <div class="input-wrapper">
+            <input type="password" id="password" name="password" placeholder="Mín. 6 caracteres" required>
+            <button type="button" class="toggle-password" data-target="password" aria-label="Mostrar contraseña">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                <circle cx="12" cy="12" r="3"></circle>
+              </svg>
+            </button>
+          </div>
+          <span class="error-msg" id="error-password"></span>
+        </div>
+
+        <div class="form-group">
+          <label for="confirmPassword">Repetir contraseña *</label>
+          <div class="input-wrapper">
+            <input type="password" id="confirmPassword" name="confirmPassword" placeholder="Repite tu contraseña" required>
+            <button type="button" class="toggle-password" data-target="confirmPassword" aria-label="Mostrar contraseña">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                <circle cx="12" cy="12" r="3"></circle>
+              </svg>
+            </button>
+          </div>
+          <span class="error-msg" id="error-confirmPassword"></span>
+        </div>
+      </div>
+
+      <div class="form-grid">
+        <div class="form-group">
+          <label for="fechaNacimiento">Fecha de nacimiento *</label>
+          <input type="date" id="fechaNacimiento" name="fechaNacimiento" required>
+          <span class="error-msg" id="error-fechaNacimiento"></span>
+        </div>
+
+        <div class="form-group">
+          <label for="telefono">Teléfono (Opcional)</label>
+          <input type="tel" id="telefono" name="telefono" placeholder="+34 600 000 000">
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="direccion">Dirección postal *</label>
+        <input type="text" id="direccion" name="direccion" placeholder="Calle, número, código postal y ciudad" required>
+        <span class="error-msg" id="error-direccion"></span>
+      </div>
+
+      <!-- Aviso legal RGPD / LOPDGDD -->
+      <div class="rgpd-box">
+        <label class="checkbox-label">
+          <input type="checkbox" id="rgpd" required>
+          <span>He leído y acepto la Política de Privacidad y el tratamiento de mis datos personales *.</span>
+        </label>
+        <details class="rgpd-details">
+          <summary>Información básica sobre Protección de Datos (RGPD / LOPDGDD)</summary>
+          <p><strong>Responsable:</strong> Proyecto Académico Web. <strong>Finalidad:</strong> Gestionar el alta como usuario registrado y el control de acceso a la plataforma. <strong>Legitimación:</strong> Consentimiento expreso del interesado (art. 6.1.a RGPD). <strong>Destinatarios:</strong> Los datos se alojan de forma segura en Google Firebase (UE/EE.UU. bajo cláusulas contractuales tipo). <strong>Derechos:</strong> Puede ejercer sus derechos de acceso, rectificación y supresión contactando con el administrador.</p>
+        </details>
+        <span class="error-msg" id="error-rgpd"></span>
+      </div>
+
+      <div id="form-feedback" class="feedback-banner" hidden></div>
+
+      <button type="submit" class="btn-primary" id="submitBtn">Registrarse</button>
+    </form>
+
+    <footer class="auth-footer">
+      <p>¿Ya tienes una cuenta? <a href="login.html">Inicia sesión aquí</a></p>
+    </footer>
+  </main>
+
+  <script type="module" src="js/auth.js"></script>
+</body>
+</html>
